@@ -26,7 +26,7 @@ architecture rtl of neural_layer_top is
     signal dense_bus_s : std_logic_vector(NEURONS*ACC_WIDTH-1 downto 0);
     signal dense_valid : std_logic;
 begin
-    u_dense_array: entity work.dense_layer_array
+    u_dense_array: entity dense_layer_array
         generic map (
             INPUTS     => INPUTS,
             NEURONS    => NEURONS,
