@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Mon Aug 17 11:21:18 2026
+# Process ID: 7384
+# Current directory: C:/Joci/egyetem/mester/szakdolgozat/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/synth_1
+# Command line: vivado.exe -log multimedia_loader_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source multimedia_loader_top.tcl
+# Log file: C:/Joci/egyetem/mester/szakdolgozat/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/synth_1/multimedia_loader_top.vds
+# Journal file: C:/Joci/egyetem/mester/szakdolgozat/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/synth_1\vivado.jou
+# Running On        :Józsi-laptopja
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26200
+# Processor Detail  :Intel(R) Core(TM) Ultra 7 155H
+# CPU Frequency     :2995 MHz
+# CPU Physical cores:16
+# CPU Logical cores :22
+# Host memory       :33630 MB
+# Swap memory       :2147 MB
+# Total Virtual     :35777 MB
+# Available Virtual :14298 MB
+#-----------------------------------------------------------
+source multimedia_loader_top.tcl -notrace
