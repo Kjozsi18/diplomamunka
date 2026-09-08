@@ -1,13 +1,14 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x2AA7EF96FE301C31",
+      "boundary_crc": "0x5DD6C8AD84FF4EFC",
       "device": "xc7z010clg400-1",
       "gen_directory": "../../../../Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd",
       "name": "neural_system_bd",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2024.1"
+      "tool_version": "2024.1",
+      "validated": "true"
     },
     "design_tree": {
       "processing_system7_0": "",
@@ -16,157 +17,14 @@
       "axi_neural_config_0": "",
       "xlconcat_0": "",
       "axi_smc": "",
-      "rst_ps7_0_50M": ""
+      "rst_ps7_0_50M": "",
+      "multimedia_loader_top_0": "",
+      "axi_gpio_0": "",
+      "xlslice_0": "",
+      "xlslice_1": "",
+      "axi_multimedia_writer_0": ""
     },
     "interface_ports": {
-      "s_axi_0": {
-        "mode": "Slave",
-        "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-        "parameters": {
-          "ADDR_WIDTH": {
-            "value": "16"
-          },
-          "ARUSER_WIDTH": {
-            "value": "0"
-          },
-          "AWUSER_WIDTH": {
-            "value": "0"
-          },
-          "BUSER_WIDTH": {
-            "value": "0"
-          },
-          "DATA_WIDTH": {
-            "value": "32"
-          },
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "HAS_BRESP": {
-            "value": "1"
-          },
-          "HAS_BURST": {
-            "value": "0"
-          },
-          "HAS_CACHE": {
-            "value": "0"
-          },
-          "HAS_LOCK": {
-            "value": "0"
-          },
-          "HAS_PROT": {
-            "value": "0"
-          },
-          "HAS_QOS": {
-            "value": "0"
-          },
-          "HAS_REGION": {
-            "value": "0"
-          },
-          "HAS_RRESP": {
-            "value": "0"
-          },
-          "HAS_WSTRB": {
-            "value": "1"
-          },
-          "ID_WIDTH": {
-            "value": "0"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "MAX_BURST_LENGTH": {
-            "value": "1"
-          },
-          "NUM_READ_OUTSTANDING": {
-            "value": "1"
-          },
-          "NUM_READ_THREADS": {
-            "value": "1"
-          },
-          "NUM_WRITE_OUTSTANDING": {
-            "value": "1"
-          },
-          "NUM_WRITE_THREADS": {
-            "value": "1"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          },
-          "PROTOCOL": {
-            "value": "AXI4LITE"
-          },
-          "READ_WRITE_MODE": {
-            "value": "WRITE_ONLY"
-          },
-          "RUSER_BITS_PER_BYTE": {
-            "value": "0"
-          },
-          "RUSER_WIDTH": {
-            "value": "0"
-          },
-          "SUPPORTS_NARROW_BURST": {
-            "value": "0"
-          },
-          "WUSER_BITS_PER_BYTE": {
-            "value": "0"
-          },
-          "WUSER_WIDTH": {
-            "value": "0"
-          }
-        },
-        "address_space_ref": "s_axi_0",
-        "base_address": {
-          "minimum": "0x00000000",
-          "maximum": "0x0000FFFF",
-          "width": "16"
-        },
-        "port_maps": {
-          "AWADDR": {
-            "physical_name": "s_axi_0_awaddr",
-            "direction": "I"
-          },
-          "AWVALID": {
-            "physical_name": "s_axi_0_awvalid",
-            "direction": "I"
-          },
-          "AWREADY": {
-            "physical_name": "s_axi_0_awready",
-            "direction": "O"
-          },
-          "WDATA": {
-            "physical_name": "s_axi_0_wdata",
-            "direction": "I"
-          },
-          "WSTRB": {
-            "physical_name": "s_axi_0_wstrb",
-            "direction": "I"
-          },
-          "WVALID": {
-            "physical_name": "s_axi_0_wvalid",
-            "direction": "I"
-          },
-          "WREADY": {
-            "physical_name": "s_axi_0_wready",
-            "direction": "O"
-          },
-          "BRESP": {
-            "physical_name": "s_axi_0_bresp",
-            "direction": "O"
-          },
-          "BVALID": {
-            "physical_name": "s_axi_0_bvalid",
-            "direction": "O"
-          },
-          "BREADY": {
-            "physical_name": "s_axi_0_bready",
-            "direction": "I"
-          }
-        }
-      },
       "DDR": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:ddrx:1.0",
@@ -260,27 +118,39 @@
           },
           "BA": {
             "physical_name": "DDR_ba",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "2",
+            "right": "0"
           },
           "ADDR": {
             "physical_name": "DDR_addr",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "14",
+            "right": "0"
           },
           "DM": {
             "physical_name": "DDR_dm",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "3",
+            "right": "0"
           },
           "DQ": {
             "physical_name": "DDR_dq",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "31",
+            "right": "0"
           },
           "DQS_N": {
             "physical_name": "DDR_dqs_n",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "3",
+            "right": "0"
           },
           "DQS_P": {
             "physical_name": "DDR_dqs_p",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "3",
+            "right": "0"
           }
         }
       },
@@ -297,7 +167,9 @@
         "port_maps": {
           "MIO": {
             "physical_name": "FIXED_IO_mio",
-            "direction": "IO"
+            "direction": "IO",
+            "left": "53",
+            "right": "0"
           },
           "DDR_VRN": {
             "physical_name": "FIXED_IO_ddr_vrn",
@@ -345,11 +217,47 @@
       },
       "s_axi_aclk_0": {
         "type": "clk",
-        "direction": "I"
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "s_axi_aresetn_0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "neural_system_bd_s_axi_aclk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
       },
       "s_axi_aresetn_0": {
         "type": "rst",
-        "direction": "I"
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
       }
     },
     "components": {
@@ -1497,6 +1405,16 @@
               }
             }
           }
+        },
+        "hdl_attributes": {
+          "BMM_INFO_PROCESSOR": {
+            "value": "arm > neural_system_bd axi_bram_ctrl_0",
+            "value_src": "default"
+          },
+          "KEEP_HIERARCHY": {
+            "value": "yes",
+            "value_src": "default"
+          }
         }
       },
       "axi_bram_ctrl_0": {
@@ -1504,7 +1422,17 @@
         "ip_revision": "10",
         "xci_name": "neural_system_bd_axi_bram_ctrl_0_0",
         "xci_path": "ip\\neural_system_bd_axi_bram_ctrl_0_0\\neural_system_bd_axi_bram_ctrl_0_0.xci",
-        "inst_hier_path": "axi_bram_ctrl_0"
+        "inst_hier_path": "axi_bram_ctrl_0",
+        "hdl_attributes": {
+          "BMM_INFO_ADDRESS_SPACE": {
+            "value": "byte  0x40000000 32 > neural_system_bd blk_mem_gen_0",
+            "value_src": "default"
+          },
+          "KEEP_HIERARCHY": {
+            "value": "yes",
+            "value_src": "default"
+          }
+        }
       },
       "blk_mem_gen_0": {
         "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
@@ -1626,6 +1554,26 @@
               "MAX_BURST_LENGTH": {
                 "value": "1",
                 "value_src": "auto"
+              },
+              "CLK_DOMAIN": {
+                "value": "neural_system_bd_s_axi_aclk_0",
+                "value_src": "default_prop"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1",
+                "value_src": "user_prop"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1",
+                "value_src": "user_prop"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0",
+                "value_src": "user_prop"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0",
+                "value_src": "user_prop"
               }
             },
             "memory_map_ref": "s_axi",
@@ -1693,6 +1641,10 @@
               "ASSOCIATED_RESET": {
                 "value": "s_axi_aresetn",
                 "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "neural_system_bd_s_axi_aclk_0",
+                "value_src": "default_prop"
               }
             }
           },
@@ -1742,6 +1694,12 @@
         "xci_path": "ip\\neural_system_bd_axi_smc_0\\neural_system_bd_axi_smc_0.xci",
         "inst_hier_path": "axi_smc",
         "parameters": {
+          "NUM_CLKS": {
+            "value": "2"
+          },
+          "NUM_MI": {
+            "value": "4"
+          },
           "NUM_SI": {
             "value": "1"
           }
@@ -1751,14 +1709,144 @@
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              }
+            },
             "bridges": [
-              "M00_AXI"
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI"
             ]
           },
           "M00_AXI": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "16"
+              },
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              }
+            }
+          },
+          "M01_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              }
+            }
+          },
+          "M02_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              }
+            }
+          },
+          "M03_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              }
+            }
           }
         }
       },
@@ -1768,6 +1856,172 @@
         "xci_name": "neural_system_bd_rst_ps7_0_50M_0",
         "xci_path": "ip\\neural_system_bd_rst_ps7_0_50M_0\\neural_system_bd_rst_ps7_0_50M_0.xci",
         "inst_hier_path": "rst_ps7_0_50M"
+      },
+      "multimedia_loader_top_0": {
+        "vlnv": "xilinx.com:module_ref:multimedia_loader_top:1.0",
+        "ip_revision": "1",
+        "xci_name": "neural_system_bd_multimedia_loader_top_0_0",
+        "xci_path": "ip\\neural_system_bd_multimedia_loader_top_0_0\\neural_system_bd_multimedia_loader_top_0_0.xci",
+        "inst_hier_path": "multimedia_loader_top_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "multimedia_loader_top",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "50000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "neural_system_bd_processing_system7_0_0_FCLK_CLK0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "start_image": {
+            "direction": "I"
+          },
+          "start_audio": {
+            "direction": "I"
+          },
+          "ps_img_wr_en": {
+            "direction": "I"
+          },
+          "ps_img_wr_addr": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "ps_img_wr_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "ps_aud_wr_en": {
+            "direction": "I"
+          },
+          "ps_aud_wr_addr": {
+            "direction": "I",
+            "left": "13",
+            "right": "0"
+          },
+          "ps_aud_wr_data": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "pixel_data": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "pixel_x": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "pixel_y": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "pixel_valid": {
+            "direction": "O"
+          },
+          "frame_done": {
+            "direction": "O"
+          },
+          "sample_data": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "sample_index": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "sample_valid": {
+            "direction": "O"
+          },
+          "sample_last": {
+            "direction": "O"
+          },
+          "audio_busy": {
+            "direction": "O"
+          }
+        }
+      },
+      "axi_gpio_0": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "ip_revision": "33",
+        "xci_name": "neural_system_bd_axi_gpio_0_0",
+        "xci_path": "ip\\neural_system_bd_axi_gpio_0_0\\neural_system_bd_axi_gpio_0_0.xci",
+        "inst_hier_path": "axi_gpio_0",
+        "parameters": {
+          "C_ALL_OUTPUTS": {
+            "value": "1"
+          },
+          "C_GPIO_WIDTH": {
+            "value": "2"
+          }
+        }
+      },
+      "xlslice_0": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "4",
+        "xci_name": "neural_system_bd_xlslice_0_0",
+        "xci_path": "ip\\neural_system_bd_xlslice_0_0\\neural_system_bd_xlslice_0_0.xci",
+        "inst_hier_path": "xlslice_0",
+        "parameters": {
+          "DIN_WIDTH": {
+            "value": "2"
+          }
+        }
+      },
+      "xlslice_1": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "4",
+        "xci_name": "neural_system_bd_xlslice_1_0",
+        "xci_path": "ip\\neural_system_bd_xlslice_1_0\\neural_system_bd_xlslice_1_0.xci",
+        "inst_hier_path": "xlslice_1",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "1"
+          },
+          "DIN_TO": {
+            "value": "1"
+          },
+          "DIN_WIDTH": {
+            "value": "2"
+          }
+        }
+      },
+      "axi_multimedia_writer_0": {
+        "vlnv": "xilinx.com:user:axi_multimedia_writer:1.0",
+        "ip_revision": "2",
+        "xci_name": "neural_system_bd_axi_multimedia_writer_0_0",
+        "xci_path": "ip\\neural_system_bd_axi_multimedia_writer_0_0\\neural_system_bd_axi_multimedia_writer_0_0.xci",
+        "inst_hier_path": "axi_multimedia_writer_0"
       }
     },
     "interface_nets": {
@@ -1789,6 +2043,24 @@
           "axi_bram_ctrl_0/S_AXI"
         ]
       },
+      "axi_smc_M01_AXI": {
+        "interface_ports": [
+          "axi_smc/M01_AXI",
+          "axi_gpio_0/S_AXI"
+        ]
+      },
+      "axi_smc_M02_AXI": {
+        "interface_ports": [
+          "axi_smc/M02_AXI",
+          "axi_neural_config_0/s_axi"
+        ]
+      },
+      "axi_smc_M03_AXI": {
+        "interface_ports": [
+          "axi_smc/M03_AXI",
+          "axi_multimedia_writer_0/S00_AXI"
+        ]
+      },
       "processing_system7_0_DDR": {
         "interface_ports": [
           "DDR",
@@ -1806,15 +2078,52 @@
           "processing_system7_0/M_AXI_GP0",
           "axi_smc/S00_AXI"
         ]
-      },
-      "s_axi_0_1": {
-        "interface_ports": [
-          "s_axi_0",
-          "axi_neural_config_0/s_axi"
-        ]
       }
     },
     "nets": {
+      "axi_gpio_0_gpio_io_o": {
+        "ports": [
+          "axi_gpio_0/gpio_io_o",
+          "xlslice_0/Din",
+          "xlslice_1/Din"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_aud_wr_addr": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_aud_wr_addr",
+          "multimedia_loader_top_0/ps_aud_wr_addr"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_aud_wr_data": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_aud_wr_data",
+          "multimedia_loader_top_0/ps_aud_wr_data"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_aud_wr_en": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_aud_wr_en",
+          "multimedia_loader_top_0/ps_aud_wr_en"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_img_wr_addr": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_img_wr_addr",
+          "multimedia_loader_top_0/ps_img_wr_addr"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_img_wr_data": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_img_wr_data",
+          "multimedia_loader_top_0/ps_img_wr_data"
+        ]
+      },
+      "axi_multimedia_writer_0_ps_img_wr_en": {
+        "ports": [
+          "axi_multimedia_writer_0/ps_img_wr_en",
+          "multimedia_loader_top_0/ps_img_wr_en"
+        ]
+      },
       "axi_neural_config_0_activation_out": {
         "ports": [
           "axi_neural_config_0/activation_out",
@@ -1845,7 +2154,9 @@
           "processing_system7_0/M_AXI_GP0_ACLK",
           "axi_smc/aclk",
           "axi_bram_ctrl_0/s_axi_aclk",
-          "rst_ps7_0_50M/slowest_sync_clk"
+          "rst_ps7_0_50M/slowest_sync_clk",
+          "multimedia_loader_top_0/clk",
+          "axi_gpio_0/s_axi_aclk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -1858,31 +2169,45 @@
         "ports": [
           "rst_ps7_0_50M/peripheral_aresetn",
           "axi_bram_ctrl_0/s_axi_aresetn",
-          "axi_smc/aresetn"
+          "axi_smc/aresetn",
+          "axi_gpio_0/s_axi_aresetn"
+        ]
+      },
+      "rst_ps7_0_50M_peripheral_reset": {
+        "ports": [
+          "rst_ps7_0_50M/peripheral_reset",
+          "multimedia_loader_top_0/rst"
         ]
       },
       "s_axi_aclk_0_1": {
         "ports": [
           "s_axi_aclk_0",
-          "axi_neural_config_0/s_axi_aclk"
+          "axi_neural_config_0/s_axi_aclk",
+          "axi_smc/aclk1",
+          "axi_multimedia_writer_0/s00_axi_aclk"
         ]
       },
       "s_axi_aresetn_0_1": {
         "ports": [
           "s_axi_aresetn_0",
-          "axi_neural_config_0/s_axi_aresetn"
+          "axi_neural_config_0/s_axi_aresetn",
+          "axi_multimedia_writer_0/s00_axi_aresetn"
+        ]
+      },
+      "xlslice_0_Dout": {
+        "ports": [
+          "xlslice_0/Dout",
+          "multimedia_loader_top_0/start_image"
+        ]
+      },
+      "xlslice_1_Dout": {
+        "ports": [
+          "xlslice_1/Dout",
+          "multimedia_loader_top_0/start_audio"
         ]
       }
     },
     "addressing": {
-      "/": {
-        "address_spaces": {
-          "s_axi_0": {
-            "range": "64K",
-            "width": "16"
-          }
-        }
-      },
       "/processing_system7_0": {
         "address_spaces": {
           "Data": {
@@ -1891,6 +2216,23 @@
                 "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
                 "offset": "0x40000000",
                 "range": "8K"
+              },
+              "SEG_axi_gpio_0_Reg": {
+                "address_block": "/axi_gpio_0/S_AXI/Reg",
+                "offset": "0x41200000",
+                "range": "64K"
+              },
+              "SEG_axi_multimedia_writer_0_S00_AXI_reg": {
+                "address_block": "/axi_multimedia_writer_0/S00_AXI/S00_AXI_reg",
+                "offset": "0x43C00000",
+                "range": "64K",
+                "offset_base_param": "C_S00_AXI_BASEADDR",
+                "offset_high_param": "C_S00_AXI_HIGHADDR"
+              },
+              "SEG_axi_neural_config_0_reg0": {
+                "address_block": "/axi_neural_config_0/s_axi/reg0",
+                "offset": "0x40002000",
+                "range": "4K"
               }
             }
           }
