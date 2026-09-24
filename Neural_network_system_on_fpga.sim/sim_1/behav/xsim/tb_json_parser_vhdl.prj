@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../Neural_network_system_on_fpga.srcs/sources_1/new/json_parser.vhd" \
+"../../../../Neural_network_system_on_fpga.srcs/sim_1/new/tb_json_parser.vhd" \
+
+# Do not sort compile order
+nosort

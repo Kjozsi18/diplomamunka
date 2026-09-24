@@ -1,0 +1,4 @@
+Running: xsim.dir/tb_json_parser_behav/xsimk.exe -simmode gui -wdb tb_json_parser_behav.wdb -simrunnum 0 -socket 50085
+Design successfully loaded
+Design Loading Memory Usage: 10796 KB (Peak: 10796 KB)
+Design Loading CPU Usage: 46 ms
