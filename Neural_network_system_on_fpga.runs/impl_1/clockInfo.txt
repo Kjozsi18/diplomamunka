@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Wed Sep 23 19:35:12 2026
+| Date         : Mon Oct 26 20:00:48 2026
 | Host         : JOZSI-LAPTOPJA
 | Design       : design_1
 | Device       : xc7z020-clg400-1--

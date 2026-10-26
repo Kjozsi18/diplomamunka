@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
--- Date        : Wed Sep 23 19:01:58 2026
+-- Date        : Wed Sep 23 19:01:48 2026
 -- Host        : JOZSI-LAPTOPJA running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode synth_stub
---               c:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd/ip/neural_system_bd_axi_smc_1/neural_system_bd_axi_smc_1_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top neural_system_bd_axi_smc_1 -prefix
+--               neural_system_bd_axi_smc_1_ neural_system_bd_axi_smc_1_stub.vhdl
 -- Design      : neural_system_bd_axi_smc_1
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z020clg400-1

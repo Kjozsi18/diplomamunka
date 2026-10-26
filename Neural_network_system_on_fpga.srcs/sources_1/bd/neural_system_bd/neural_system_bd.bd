@@ -2087,8 +2087,8 @@
           "axi_smc/aclk",
           "processing_system7_0/M_AXI_GP0_ACLK",
           "rst_ps7_0_50M/slowest_sync_clk",
-          "axi_neural_config_0/s_axi_aclk",
-          "multimedia_loader_top_0/clk"
+          "multimedia_loader_top_0/clk",
+          "axi_neural_config_0/s_axi_aclk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {

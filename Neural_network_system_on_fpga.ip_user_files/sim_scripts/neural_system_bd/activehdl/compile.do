@@ -97,7 +97,7 @@ vcom -work xil_defaultlib -93  \
 "../../../bd/neural_system_bd/ipshared/f88c/hdl/axi_multimedia_writer_slave_lite_v1_0_S00_AXI.vhd" \
 "../../../bd/neural_system_bd/ipshared/f88c/hdl/axi_multimedia_writer.vhd" \
 "../../../bd/neural_system_bd/ip/neural_system_bd_axi_multimedia_writer_0_0/sim/neural_system_bd_axi_multimedia_writer_0_0.vhd" \
-"c:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd/ip/neural_system_bd_axi_smc_1/neural_system_bd_axi_smc_1_sim_netlist.vhdl" \
+"../../../bd/neural_system_bd/ip/neural_system_bd_axi_smc_1/neural_system_bd_axi_smc_1_sim_netlist.vhdl" \
 "../../../bd/neural_system_bd/sim/neural_system_bd.vhd" \
 
 vlog -work xil_defaultlib \
