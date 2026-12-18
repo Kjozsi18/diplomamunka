@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<Runs Version="1" Minor="0">
+	<Run Id="neural_system_bd_processing_system7_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_processing_system7_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_axi_bram_ctrl_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_axi_bram_ctrl_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_blk_mem_gen_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_blk_mem_gen_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_axi_neural_config_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_axi_neural_config_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_rst_ps7_0_50M_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_rst_ps7_0_50M_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_multimedia_loader_top_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_multimedia_loader_top_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_axi_smc_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_axi_smc_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_axi_gpio_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_axi_gpio_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/neural_system_bd_axi_multimedia_writer_0_0_synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado"/>
+	<Run Id="synth_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/synth_1" FlowId="Vivado_Synthesis" FromStepId="vivado" ToStepId="vivado">
+		<Parent Id="neural_system_bd_processing_system7_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_bram_ctrl_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_blk_mem_gen_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_neural_config_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_rst_ps7_0_50M_0_synth_1"/>
+		<Parent Id="neural_system_bd_multimedia_loader_top_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_smc_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_gpio_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1"/>
+	</Run>
+	<Run Id="impl_1" LaunchDir="C:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.runs/impl_1" FlowId="Vivado_Implementation" FromStepId="init_design" ToStepId="write_bitstream">
+		<Parent Id="synth_1"/>
+		<Parent Id="neural_system_bd_processing_system7_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_bram_ctrl_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_blk_mem_gen_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_neural_config_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_rst_ps7_0_50M_0_synth_1"/>
+		<Parent Id="neural_system_bd_multimedia_loader_top_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_smc_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_gpio_0_0_synth_1"/>
+		<Parent Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1"/>
+	</Run>
+	<Parameters>
+		<Parameter Name="runs.monitorLSFJobs" Val="true" Type="bool"/>
+		<Parameter Name="runs.enableClusterConf" Val="true" Type="bool"/>
+		<Parameter Name="general.shortenLongPath" Val="true" Type="bool"/>
+	</Parameters>
+	<ProductInfo Name="vivado"/>
+</Runs>
+

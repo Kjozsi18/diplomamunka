@@ -1,0 +1,3 @@
+C:/VitisWorkspace/neural_system_platform/zynq_fsbl/build/CMakeFiles/fsbl.elf.dir
+C:/VitisWorkspace/neural_system_platform/zynq_fsbl/build/CMakeFiles/edit_cache.dir
+C:/VitisWorkspace/neural_system_platform/zynq_fsbl/build/CMakeFiles/rebuild_cache.dir
