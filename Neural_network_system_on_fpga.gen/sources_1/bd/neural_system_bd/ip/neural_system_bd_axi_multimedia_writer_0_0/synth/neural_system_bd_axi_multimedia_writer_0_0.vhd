@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: xilinx.com:user:axi_multimedia_writer:1.0
--- IP Revision: 2
+-- IP Revision: 4
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -56,7 +56,7 @@ USE ieee.numeric_std.ALL;
 ENTITY neural_system_bd_axi_multimedia_writer_0_0 IS
   PORT (
     ps_img_wr_en : OUT STD_LOGIC;
-    ps_img_wr_addr : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
+    ps_img_wr_addr : OUT STD_LOGIC_VECTOR(18 DOWNTO 0);
     ps_img_wr_data : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
     ps_aud_wr_en : OUT STD_LOGIC;
     ps_aud_wr_addr : OUT STD_LOGIC_VECTOR(13 DOWNTO 0);
@@ -95,7 +95,7 @@ ARCHITECTURE neural_system_bd_axi_multimedia_writer_0_0_arch OF neural_system_bd
     );
     PORT (
       ps_img_wr_en : OUT STD_LOGIC;
-      ps_img_wr_addr : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
+      ps_img_wr_addr : OUT STD_LOGIC_VECTOR(18 DOWNTO 0);
       ps_img_wr_data : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
       ps_aud_wr_en : OUT STD_LOGIC;
       ps_aud_wr_addr : OUT STD_LOGIC_VECTOR(13 DOWNTO 0);
@@ -128,7 +128,7 @@ ARCHITECTURE neural_system_bd_axi_multimedia_writer_0_0_arch OF neural_system_bd
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF neural_system_bd_axi_multimedia_writer_0_0_arch : ARCHITECTURE IS "neural_system_bd_axi_multimedia_writer_0_0,axi_multimedia_writer,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF neural_system_bd_axi_multimedia_writer_0_0_arch: ARCHITECTURE IS "neural_system_bd_axi_multimedia_writer_0_0,axi_multimedia_writer,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=user,x_ipName=axi_multimedia_writer,x_ipVersion=1.0,x_ipCoreRevision=2,x_ipLanguage=VHDL,x_ipSimLanguage=VHDL,C_S00_AXI_DATA_WIDTH=32,C_S00_AXI_ADDR_WIDTH=5}";
+  ATTRIBUTE CORE_GENERATION_INFO OF neural_system_bd_axi_multimedia_writer_0_0_arch: ARCHITECTURE IS "neural_system_bd_axi_multimedia_writer_0_0,axi_multimedia_writer,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=user,x_ipName=axi_multimedia_writer,x_ipVersion=1.0,x_ipCoreRevision=4,x_ipLanguage=VHDL,x_ipSimLanguage=VHDL,C_S00_AXI_DATA_WIDTH=32,C_S00_AXI_ADDR_WIDTH=5}";
   ATTRIBUTE X_INTERFACE_INFO : STRING;
   ATTRIBUTE X_INTERFACE_PARAMETER : STRING;
   ATTRIBUTE X_INTERFACE_PARAMETER OF s00_axi_aclk: SIGNAL IS "XIL_INTERFACENAME S00_AXI_CLK, ASSOCIATED_BUSIF S00_AXI, ASSOCIATED_RESET s00_axi_aresetn, FREQ_HZ 50000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN neural_system_bd_processing_system7_0_0_FCLK_CLK0, INSERT_VIP 0";

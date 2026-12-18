@@ -3,394 +3,252 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity axi_multimedia_writer_slave_lite_v1_0_S00_AXI is
-	generic (
-		-- Users to add parameters here
-
-		-- User parameters ends
-		-- Do not modify the parameters beyond this line
-
-		-- Width of S_AXI data bus
-		C_S_AXI_DATA_WIDTH	: integer	:= 32;
-		-- Width of S_AXI address bus
-		C_S_AXI_ADDR_WIDTH	: integer	:= 5
-	);
-	port (
-		-- Users to add ports here
+    generic (
+        C_S_AXI_DATA_WIDTH : integer := 32;
+        C_S_AXI_ADDR_WIDTH : integer := 5
+    );
+    port (
         IMG_WR_EN   : out std_logic;
-        IMG_WR_ADDR : out std_logic_vector(9 downto 0);
+        IMG_WR_ADDR : out std_logic_vector(18 downto 0);
         IMG_WR_DATA : out std_logic_vector(7 downto 0);
 
         AUD_WR_EN   : out std_logic;
         AUD_WR_ADDR : out std_logic_vector(13 downto 0);
         AUD_WR_DATA : out std_logic_vector(15 downto 0);
-		-- User ports ends
-		-- Do not modify the ports beyond this line
 
-		-- Global Clock Signal
-		S_AXI_ACLK	: in std_logic;
-		-- Global Reset Signal. This Signal is Active LOW
-		S_AXI_ARESETN	: in std_logic;
-		-- Write address (issued by master, acceped by Slave)
-		S_AXI_AWADDR	: in std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
-		-- Write channel Protection type. This signal indicates the
-    		-- privilege and security level of the transaction, and whether
-    		-- the transaction is a data access or an instruction access.
-		S_AXI_AWPROT	: in std_logic_vector(2 downto 0);
-		-- Write address valid. This signal indicates that the master signaling
-    		-- valid write address and control information.
-		S_AXI_AWVALID	: in std_logic;
-		-- Write address ready. This signal indicates that the slave is ready
-    		-- to accept an address and associated control signals.
-		S_AXI_AWREADY	: out std_logic;
-		-- Write data (issued by master, acceped by Slave) 
-		S_AXI_WDATA	: in std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
-		-- Write strobes. This signal indicates which byte lanes hold
-    		-- valid data. There is one write strobe bit for each eight
-    		-- bits of the write data bus.    
-		S_AXI_WSTRB	: in std_logic_vector((C_S_AXI_DATA_WIDTH/8)-1 downto 0);
-		-- Write valid. This signal indicates that valid write
-    		-- data and strobes are available.
-		S_AXI_WVALID	: in std_logic;
-		-- Write ready. This signal indicates that the slave
-    		-- can accept the write data.
-		S_AXI_WREADY	: out std_logic;
-		-- Write response. This signal indicates the status
-    		-- of the write transaction.
-		S_AXI_BRESP	: out std_logic_vector(1 downto 0);
-		-- Write response valid. This signal indicates that the channel
-    		-- is signaling a valid write response.
-		S_AXI_BVALID	: out std_logic;
-		-- Response ready. This signal indicates that the master
-    		-- can accept a write response.
-		S_AXI_BREADY	: in std_logic;
-		-- Read address (issued by master, acceped by Slave)
-		S_AXI_ARADDR	: in std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
-		-- Protection type. This signal indicates the privilege
-    		-- and security level of the transaction, and whether the
-    		-- transaction is a data access or an instruction access.
-		S_AXI_ARPROT	: in std_logic_vector(2 downto 0);
-		-- Read address valid. This signal indicates that the channel
-    		-- is signaling valid read address and control information.
-		S_AXI_ARVALID	: in std_logic;
-		-- Read address ready. This signal indicates that the slave is
-    		-- ready to accept an address and associated control signals.
-		S_AXI_ARREADY	: out std_logic;
-		-- Read data (issued by slave)
-		S_AXI_RDATA	: out std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
-		-- Read response. This signal indicates the status of the
-    		-- read transfer.
-		S_AXI_RRESP	: out std_logic_vector(1 downto 0);
-		-- Read valid. This signal indicates that the channel is
-    		-- signaling the required read data.
-		S_AXI_RVALID	: out std_logic;
-		-- Read ready. This signal indicates that the master can
-    		-- accept the read data and response information.
-		S_AXI_RREADY	: in std_logic
-	);
-end axi_multimedia_writer_slave_lite_v1_0_S00_AXI;
+        S_AXI_ACLK    : in std_logic;
+        S_AXI_ARESETN : in std_logic;
 
-architecture arch_imp of axi_multimedia_writer_slave_lite_v1_0_S00_AXI is
+        S_AXI_AWADDR : in std_logic_vector(
+            C_S_AXI_ADDR_WIDTH - 1 downto 0
+        );
+        S_AXI_AWPROT  : in  std_logic_vector(2 downto 0);
+        S_AXI_AWVALID : in  std_logic;
+        S_AXI_AWREADY : out std_logic;
 
-	-- AXI4LITE signals
-	signal axi_awaddr	: std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
-	signal axi_awready	: std_logic;
-	signal axi_wready	: std_logic;
-	signal axi_bresp	: std_logic_vector(1 downto 0);
-	signal axi_bvalid	: std_logic;
-	signal axi_araddr	: std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
-	signal axi_arready	: std_logic;
-	signal axi_rresp	: std_logic_vector(1 downto 0);
-	signal axi_rvalid	: std_logic;
+        S_AXI_WDATA : in std_logic_vector(
+            C_S_AXI_DATA_WIDTH - 1 downto 0
+        );
+        S_AXI_WSTRB : in std_logic_vector(
+            C_S_AXI_DATA_WIDTH / 8 - 1 downto 0
+        );
+        S_AXI_WVALID : in  std_logic;
+        S_AXI_WREADY : out std_logic;
 
-	-- Example-specific design signals
-	-- local parameter for addressing 32 bit / 64 bit C_S_AXI_DATA_WIDTH
-	-- ADDR_LSB is used for addressing 32/64 bit registers/memories
-	-- ADDR_LSB = 2 for 32 bits (n downto 2)
-	-- ADDR_LSB = 3 for 64 bits (n downto 3)
-	constant ADDR_LSB  : integer := (C_S_AXI_DATA_WIDTH/32)+ 1;
-	constant OPT_MEM_ADDR_BITS : integer := 2;
-	------------------------------------------------
-	---- Signals for user logic register space example
-	--------------------------------------------------
-	---- Number of Slave Registers 8
-	signal slv_reg0	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- picture address
-	signal slv_reg1	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- picture pixelsdata
-	signal slv_reg2	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- picture writing command
-	signal slv_reg3	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- audio address
-	signal slv_reg4	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- audio data
-	signal slv_reg5	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0); -- audio writing command
-	signal slv_reg6	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
-	signal slv_reg7	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
-	
-	-- one cycle writing commands
-	signal img_wr_pulse : std_logic := '0'; 
+        S_AXI_BRESP  : out std_logic_vector(1 downto 0);
+        S_AXI_BVALID : out std_logic;
+        S_AXI_BREADY : in  std_logic;
+
+        S_AXI_ARADDR : in std_logic_vector(
+            C_S_AXI_ADDR_WIDTH - 1 downto 0
+        );
+        S_AXI_ARPROT  : in  std_logic_vector(2 downto 0);
+        S_AXI_ARVALID : in  std_logic;
+        S_AXI_ARREADY : out std_logic;
+
+        S_AXI_RDATA : out std_logic_vector(
+            C_S_AXI_DATA_WIDTH - 1 downto 0
+        );
+        S_AXI_RRESP  : out std_logic_vector(1 downto 0);
+        S_AXI_RVALID : out std_logic;
+        S_AXI_RREADY : in  std_logic
+    );
+end entity axi_multimedia_writer_slave_lite_v1_0_S00_AXI;
+
+architecture arch_imp of
+    axi_multimedia_writer_slave_lite_v1_0_S00_AXI is
+
+    constant REG_COUNT : positive := 8;
+
+    type register_array_t is array (0 to REG_COUNT - 1) of
+        std_logic_vector(C_S_AXI_DATA_WIDTH - 1 downto 0);
+
+    signal registers : register_array_t;
+
+    -- Independently buffered write address and write data.
+    signal awaddr_saved : std_logic_vector(
+        C_S_AXI_ADDR_WIDTH - 1 downto 0
+    );
+    signal wdata_saved : std_logic_vector(
+        C_S_AXI_DATA_WIDTH - 1 downto 0
+    );
+    signal wstrb_saved : std_logic_vector(
+        C_S_AXI_DATA_WIDTH / 8 - 1 downto 0
+    );
+
+    signal aw_pending : std_logic := '0';
+    signal w_pending  : std_logic := '0';
+
+    signal awready_i : std_logic;
+    signal wready_i  : std_logic;
+    signal bvalid_i  : std_logic := '0';
+
+    signal arready_i : std_logic;
+    signal rvalid_i  : std_logic := '0';
+    signal rdata_i   : std_logic_vector(
+        C_S_AXI_DATA_WIDTH - 1 downto 0
+    );
+
+    signal img_wr_pulse : std_logic := '0';
     signal aud_wr_pulse : std_logic := '0';
-    
-	signal byte_index	: integer;
 
-	 signal mem_logic  : std_logic_vector(ADDR_LSB + OPT_MEM_ADDR_BITS downto ADDR_LSB);
-
-	 --State machine local parameters
-	constant Idle : std_logic_vector(1 downto 0) := "00";
-	constant Raddr: std_logic_vector(1 downto 0) := "10";
-	constant Rdata: std_logic_vector(1 downto 0) := "11";
-	constant Waddr: std_logic_vector(1 downto 0) := "10";
-	constant Wdata: std_logic_vector(1 downto 0) := "11";
-	 --State machine variables
-	signal state_read : std_logic_vector(1 downto 0);
-	signal state_write: std_logic_vector(1 downto 0); 
 begin
-	-- I/O Connections assignments
-    IMG_WR_ADDR <= slv_reg0(9 downto 0);
-    IMG_WR_DATA <= slv_reg1(7 downto 0);
+
+    assert C_S_AXI_DATA_WIDTH = 32
+        report "This IP requires a 32-bit AXI data bus."
+        severity failure;
+
+    assert C_S_AXI_ADDR_WIDTH >= 5
+        report "AXI address width must be at least 5 bits."
+        severity failure;
+
+    -- Register-to-peripheral connections.
+    IMG_WR_ADDR <= registers(0)(18 downto 0);
+    IMG_WR_DATA <= registers(1)(7 downto 0);
     IMG_WR_EN   <= img_wr_pulse;
 
-    AUD_WR_ADDR <= slv_reg3(13 downto 0);
-    AUD_WR_DATA <= slv_reg4(15 downto 0);
+    AUD_WR_ADDR <= registers(3)(13 downto 0);
+    AUD_WR_DATA <= registers(4)(15 downto 0);
     AUD_WR_EN   <= aud_wr_pulse;
-    
-	S_AXI_AWREADY	<= axi_awready;
-	S_AXI_WREADY	<= axi_wready;
-	S_AXI_BRESP	<= axi_bresp;
-	S_AXI_BVALID	<= axi_bvalid;
-	S_AXI_ARREADY	<= axi_arready;
-	S_AXI_RRESP	<= axi_rresp;
-	S_AXI_RVALID	<= axi_rvalid;
-	    mem_logic     <= S_AXI_AWADDR(ADDR_LSB + OPT_MEM_ADDR_BITS downto ADDR_LSB) when (S_AXI_AWVALID = '1') else axi_awaddr(ADDR_LSB + OPT_MEM_ADDR_BITS downto ADDR_LSB);
 
-	-- Implement Write state machine
-	-- Outstanding write transactions are not supported by the slave i.e., master should assert bready to receive response on or before it starts sending the new transaction
-	 process (S_AXI_ACLK)                                       
-	   begin                                       
-	     if rising_edge(S_AXI_ACLK) then                                 
-	        if S_AXI_ARESETN = '0' then                                       
-	          --asserting initial values to all 0's during reset                                       
-	          axi_awready <= '0';                                       
-	          axi_wready <= '0';                                       
-	          axi_bvalid <= '0';                                       
-	          axi_bresp <= (others => '0');                                       
-	          state_write <= Idle;                                       
-	        else                                       
-	          case (state_write) is                                       
-	             when Idle =>		--Initial state inidicating reset is done and ready to receive read/write transactions                                       
-	               if (S_AXI_ARESETN = '1') then                                       
-	                 axi_awready <= '1';                                       
-	                 axi_wready <= '1';                                       
-	                 state_write <= Waddr;                                       
-	               else state_write <= state_write;                                       
-	               end if;                                       
-	             when Waddr =>		--At this state, slave is ready to receive address along with corresponding control signals and first data packet. Response valid is also handled at this state                                       
-	               if (S_AXI_AWVALID = '1' and axi_awready = '1') then                                       
-	                 axi_awaddr <= S_AXI_AWADDR;                                       
-	                 if (S_AXI_WVALID = '1') then                                       
-	                   axi_awready <= '1';                                       
-	                   state_write <= Waddr;                                       
-	                   axi_bvalid <= '1';                                       
-	                 else                                       
-	                   axi_awready <= '0';                                       
-	                   state_write <= Wdata;                                       
-	                   if (S_AXI_BREADY = '1' and axi_bvalid = '1') then                                       
-	                     axi_bvalid <= '0';                                       
-	                   end if;                                       
-	                 end if;                                       
-	               else                                        
-	                 state_write <= state_write;                                       
-	                 if (S_AXI_BREADY = '1' and axi_bvalid = '1') then                                       
-	                   axi_bvalid <= '0';                                       
-	                 end if;                                       
-	               end if;                                       
-	             when Wdata =>		--At this state, slave is ready to receive the data packets until the number of transfers is equal to burst length                                       
-	               if (S_AXI_WVALID = '1') then                                       
-	                 state_write <= Waddr;                                       
-	                 axi_bvalid <= '1';                                       
-	                 axi_awready <= '1';                                       
-	               else                                       
-	                 state_write <= state_write;                                       
-	                 if (S_AXI_BREADY ='1' and axi_bvalid = '1') then                                       
-	                   axi_bvalid <= '0';                                       
-	                 end if;                                       
-	               end if;                                       
-	             when others =>      --reserved                                       
-	               axi_awready <= '0';                                       
-	               axi_wready <= '0';                                       
-	               axi_bvalid <= '0';                                       
-	           end case;                                       
-	        end if;                                       
-	      end if;                                                
-	 end process;                                       
-	-- Implement memory mapped register select and write logic generation
-	-- The write data is accepted and written to memory mapped registers when
-	-- axi_awready, S_AXI_WVALID, axi_wready and S_AXI_WVALID are asserted. Write strobes are used to
-	-- select byte enables of slave registers while writing.
-	-- These registers are cleared when reset (active low) is applied.
-	-- Slave register write enable is asserted when valid address and data are available
-	-- and the slave is ready to accept the write address and write data.
-	
+    -- No new write is accepted while its response is pending.
+    awready_i <= '1'
+        when S_AXI_ARESETN = '1' and
+             aw_pending = '0' and bvalid_i = '0'
+        else '0';
 
-	process (S_AXI_ACLK)
-begin
-  if rising_edge(S_AXI_ACLK) then
-    if S_AXI_ARESETN = '0' then
-      slv_reg0 <= (others => '0');
-      slv_reg1 <= (others => '0');
-      slv_reg2 <= (others => '0');
-      slv_reg3 <= (others => '0');
-      slv_reg4 <= (others => '0');
-      slv_reg5 <= (others => '0');
-      slv_reg6 <= (others => '0');
-      slv_reg7 <= (others => '0');
+    wready_i <= '1'
+        when S_AXI_ARESETN = '1' and
+             w_pending = '0' and bvalid_i = '0'
+        else '0';
 
-      img_wr_pulse <= '0';
-      aud_wr_pulse <= '0';
+    S_AXI_AWREADY <= awready_i;
+    S_AXI_WREADY  <= wready_i;
+    S_AXI_BVALID  <= bvalid_i;
+    S_AXI_BRESP   <= "00";
 
-    else
-      -- Default: the write-enable outputs are single-clock pulses.
-      img_wr_pulse <= '0';
-      aud_wr_pulse <= '0';
+    -- One buffered read response.
+    arready_i <= '1'
+        when S_AXI_ARESETN = '1' and rvalid_i = '0'
+        else '0';
 
-      if S_AXI_WVALID = '1' then
-        case mem_logic is
+    S_AXI_ARREADY <= arready_i;
+    S_AXI_RVALID  <= rvalid_i;
+    S_AXI_RDATA   <= rdata_i;
+    S_AXI_RRESP   <= "00";
 
-          -- slv_reg0: image write address
-          when b"000" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg0(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+    --------------------------------------------------------------------
+    -- Write handling.
+    --------------------------------------------------------------------
+    process (S_AXI_ACLK)
+        variable register_index : natural range 0 to REG_COUNT - 1;
+    begin
+        if rising_edge(S_AXI_ACLK) then
+            if S_AXI_ARESETN = '0' then
+                registers <= (others => (others => '0'));
 
-          -- slv_reg1: image write data
-          when b"001" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg1(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+                awaddr_saved <= (others => '0');
+                wdata_saved  <= (others => '0');
+                wstrb_saved  <= (others => '0');
 
-          -- slv_reg2: image write command
-          when b"010" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg2(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+                aw_pending <= '0';
+                w_pending  <= '0';
+                bvalid_i   <= '0';
 
-            -- Only a write of 1 to bit 0 triggers the image write.
-            if S_AXI_WSTRB(0) = '1' and S_AXI_WDATA(0) = '1' then
-              img_wr_pulse <= '1';
+                img_wr_pulse <= '0';
+                aud_wr_pulse <= '0';
+
+            else
+                img_wr_pulse <= '0';
+                aud_wr_pulse <= '0';
+
+                -- Capture the address only on an AW handshake.
+                if S_AXI_AWVALID = '1' and awready_i = '1' then
+                    awaddr_saved <= S_AXI_AWADDR;
+                    aw_pending   <= '1';
+                end if;
+
+                -- Capture data and byte strobes on a W handshake.
+                if S_AXI_WVALID = '1' and wready_i = '1' then
+                    wdata_saved <= S_AXI_WDATA;
+                    wstrb_saved <= S_AXI_WSTRB;
+                    w_pending   <= '1';
+                end if;
+
+                -- Retain the response until the master accepts it.
+                if bvalid_i = '1' and S_AXI_BREADY = '1' then
+                    bvalid_i <= '0';
+                end if;
+
+                -- Execute exactly once after both parts are buffered.
+                if aw_pending = '1' and
+                   w_pending = '1' and
+                   bvalid_i = '0' then
+
+                    register_index :=
+                        to_integer(unsigned(awaddr_saved(4 downto 2)));
+
+                    for byte_index in
+                        0 to C_S_AXI_DATA_WIDTH / 8 - 1
+                    loop
+                        if wstrb_saved(byte_index) = '1' then
+                            registers(register_index)(
+                                byte_index * 8 + 7 downto byte_index * 8
+                            ) <= wdata_saved(
+                                byte_index * 8 + 7 downto byte_index * 8
+                            );
+                        end if;
+                    end loop;
+
+                    -- Bit 0 of the command write generates a pulse.
+                    if wstrb_saved(0) = '1' and
+                       wdata_saved(0) = '1' then
+
+                        case register_index is
+                            when 2 =>
+                                img_wr_pulse <= '1';
+
+                            when 5 =>
+                                aud_wr_pulse <= '1';
+
+                            when others =>
+                                null;
+                        end case;
+                    end if;
+
+                    aw_pending <= '0';
+                    w_pending  <= '0';
+                    bvalid_i   <= '1';
+                end if;
             end if;
+        end if;
+    end process;
 
-          -- slv_reg3: audio sample address
-          when b"011" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg3(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+    --------------------------------------------------------------------
+    -- Read handling.
+    --------------------------------------------------------------------
+    process (S_AXI_ACLK)
+        variable register_index : natural range 0 to REG_COUNT - 1;
+    begin
+        if rising_edge(S_AXI_ACLK) then
+            if S_AXI_ARESETN = '0' then
+                rvalid_i <= '0';
+                rdata_i  <= (others => '0');
 
-          -- slv_reg4: audio sample data
-          when b"100" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg4(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+            else
+                if rvalid_i = '1' and S_AXI_RREADY = '1' then
+                    rvalid_i <= '0';
+                end if;
 
-          -- slv_reg5: audio write command
-          when b"101" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg5(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
+                if S_AXI_ARVALID = '1' and arready_i = '1' then
+                    register_index :=
+                        to_integer(unsigned(S_AXI_ARADDR(4 downto 2)));
 
-            -- Only a write of 1 to bit 0 triggers the audio write.
-            if S_AXI_WSTRB(0) = '1' and S_AXI_WDATA(0) = '1' then
-              aud_wr_pulse <= '1';
+                    rdata_i  <= registers(register_index);
+                    rvalid_i <= '1';
+                end if;
             end if;
+        end if;
+    end process;
 
-          when b"110" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg6(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
-
-          when b"111" =>
-            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8 - 1) loop
-              if S_AXI_WSTRB(byte_index) = '1' then
-                slv_reg7(byte_index*8+7 downto byte_index*8) <=
-                  S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
-              end if;
-            end loop;
-
-          when others =>
-            null;
-
-        end case;
-      end if;
-    end if;
-  end if;
-end process; 
-
-	-- Implement read state machine
-	 process (S_AXI_ACLK)                                          
-	   begin                                          
-	     if rising_edge(S_AXI_ACLK) then                                           
-	        if S_AXI_ARESETN = '0' then                                          
-	          --asserting initial values to all 0's during reset                                          
-	          axi_arready <= '0';                                          
-	          axi_rvalid <= '0';                                          
-	          axi_rresp <= (others => '0');                                          
-	          state_read <= Idle;                                          
-	        else                                          
-	          case (state_read) is                                          
-	            when Idle =>		--Initial state inidicating reset is done and ready to receive read/write transactions                                          
-	                if (S_AXI_ARESETN = '1') then                                          
-	                  axi_arready <= '1';                                          
-	                  state_read <= Raddr;                                          
-	                else state_read <= state_read;                                          
-	                end if;                                          
-	            when Raddr =>		--At this state, slave is ready to receive address along with corresponding control signals                                          
-	                if (S_AXI_ARVALID = '1' and axi_arready = '1') then                                          
-	                  state_read <= Rdata;                                          
-	                  axi_rvalid <= '1';                                          
-	                  axi_arready <= '0';                                          
-	                  axi_araddr <= S_AXI_ARADDR;                                          
-	                else                                          
-	                  state_read <= state_read;                                          
-	                end if;                                          
-	            when Rdata =>		--At this state, slave is ready to send the data packets until the number of transfers is equal to burst length                                          
-	                if (axi_rvalid = '1' and S_AXI_RREADY = '1') then                                          
-	                  axi_rvalid <= '0';                                          
-	                  axi_arready <= '1';                                          
-	                  state_read <= Raddr;                                          
-	                else                                          
-	                  state_read <= state_read;                                          
-	                end if;                                          
-	            when others =>      --reserved                                          
-	                axi_arready <= '0';                                          
-	                axi_rvalid <= '0';                                          
-	           end case;                                          
-	         end if;                                          
-	       end if;                                                   
-	  end process;                                          
-	-- Implement memory mapped register select and read logic generation
-	 S_AXI_RDATA <= slv_reg0 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "00") else 
-	 slv_reg1 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "01") else 
-	 slv_reg2 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "10") else
-	 slv_reg3 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "11") else
-	 (others => '0');
-
-	-- Add user logic here
-
-	-- User logic ends
-
-end arch_imp;
+end architecture arch_imp;

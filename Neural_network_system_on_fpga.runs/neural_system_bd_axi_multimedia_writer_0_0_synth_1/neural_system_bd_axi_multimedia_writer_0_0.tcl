@@ -56,7 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "neural_system_bd_axi_multimedia_writer_0_0_synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 5
+set_param bd.open.in_stealth_mode 1
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg400-1

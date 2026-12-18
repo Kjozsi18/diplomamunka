@@ -22,7 +22,7 @@ begin
     u_softmax: entity work.softmax_layer_slv
         generic map (
             WIDTH   => DATA_WIDTH,
-            NEURONS => NEURONS
+            NEURONS_OUT => NEURONS
         )
         port map (
             clk       => clk,

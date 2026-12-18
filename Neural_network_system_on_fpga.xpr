@@ -70,13 +70,13 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="8"/>
-    <Option Name="WTModelSimExportSim" Val="8"/>
-    <Option Name="WTQuestaExportSim" Val="8"/>
+    <Option Name="WTXSimExportSim" Val="9"/>
+    <Option Name="WTModelSimExportSim" Val="9"/>
+    <Option Name="WTQuestaExportSim" Val="9"/>
     <Option Name="WTIesExportSim" Val="0"/>
-    <Option Name="WTVcsExportSim" Val="8"/>
-    <Option Name="WTRivieraExportSim" Val="8"/>
-    <Option Name="WTActivehdlExportSim" Val="8"/>
+    <Option Name="WTVcsExportSim" Val="9"/>
+    <Option Name="WTRivieraExportSim" Val="9"/>
+    <Option Name="WTActivehdlExportSim" Val="9"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>
@@ -95,18 +95,6 @@
     <FileSet Name="sources_1" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
       <Filter Type="Srcs"/>
       <File Path="$PSRCDIR/sources_1/new/axi_neural_config.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/audio_loader.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/image_loader.vhd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -151,6 +139,20 @@
       </File>
       <File Path="$PGENDIR/sources_1/bd/neural_system_bd/hdl/neural_system_bd_wrapper.vhd">
         <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/audio_loader.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/image_loader.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
@@ -206,6 +208,29 @@
       </File>
       <File Path="$PPRDIR/../Users/local_user/AppData/Roaming/Xilinx/ip_repo/component.xml">
         <FileInfo SFType="IPXACT"/>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/neural_inference.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/ip/axi_multimedia_writer_0/axi_multimedia_writer_0.xci">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/ip/axi_multimedia_writer_1/axi_multimedia_writer_1.xci">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
       </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
@@ -314,9 +339,9 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="neural_system_bd_axi_multimedia_writer_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/neural_system_bd_axi_multimedia_writer_0_0" RelGenDir="$PGENDIR/neural_system_bd_axi_multimedia_writer_0_0">
+    <FileSet Name="neural_system_bd_axi_neural_config_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/neural_system_bd_axi_neural_config_0_0" RelGenDir="$PGENDIR/neural_system_bd_axi_neural_config_0_0">
       <Config>
-        <Option Name="TopModule" Val="neural_system_bd_axi_multimedia_writer_0_0"/>
+        <Option Name="TopModule" Val="neural_system_bd_axi_neural_config_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -326,9 +351,9 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="neural_system_bd_axi_neural_config_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/neural_system_bd_axi_neural_config_0_0" RelGenDir="$PGENDIR/neural_system_bd_axi_neural_config_0_0">
+    <FileSet Name="neural_system_bd_axi_multimedia_writer_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/neural_system_bd_axi_multimedia_writer_0_0" RelGenDir="$PGENDIR/neural_system_bd_axi_multimedia_writer_0_0">
       <Config>
-        <Option Name="TopModule" Val="neural_system_bd_axi_neural_config_0_0"/>
+        <Option Name="TopModule" Val="neural_system_bd_axi_multimedia_writer_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -371,7 +396,7 @@
         <ReportConfig DisplayName="synthesis_report" Name="synth_1_copy_1_synth_synthesis_report_0" Spec="" RunStep="synth_design" ReportFile="neural_system_bd_wrapper.vds">
           <ReportConfigOption Name="dummy_option" Type="string"/>
         </ReportConfig>
-        <ReportConfig DisplayName="Utilization - Synth Design" Name="synth_1_copy_1_synth_report_utilization_0" Spec="report_utilization" RunStep="synth_design" ReportFile="neural_system_bd_wrapper_utilization_synth_1.rpt" Version="1" Minor="0">
+        <ReportConfig DisplayName="Utilization - Synth Design" Name="synth_1_copy_1_synth_report_utilization_0" Spec="report_utilization" RunStep="synth_design" ReportFile="neural_system_bd_wrapper_utilization_synth.rpt" Version="1" Minor="0">
           <ReportConfigOption Name="dummy_option" Type="string"/>
           <ReportConfigOutputOption Name="pb" Type="string" Value=""/>
         </ReportConfig>
@@ -429,7 +454,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1" Type="Ft3:Synth" SrcSet="neural_system_bd_axi_multimedia_writer_0_0" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_multimedia_writer_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/neural_system_bd_axi_multimedia_writer_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="neural_system_bd_axi_neural_config_0_0_synth_1" Type="Ft3:Synth" SrcSet="neural_system_bd_axi_neural_config_0_0" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_neural_config_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/neural_system_bd_axi_neural_config_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
         <Step Id="synth_design"/>
@@ -449,7 +474,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="neural_system_bd_axi_neural_config_0_0_synth_1" Type="Ft3:Synth" SrcSet="neural_system_bd_axi_neural_config_0_0" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_neural_config_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/neural_system_bd_axi_neural_config_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1" Type="Ft3:Synth" SrcSet="neural_system_bd_axi_multimedia_writer_0_0" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_multimedia_writer_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/neural_system_bd_axi_multimedia_writer_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024">
           <Desc>Vivado Synthesis Defaults</Desc>
@@ -564,7 +589,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="neural_system_bd_axi_multimedia_writer_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_multimedia_writer_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="neural_system_bd_axi_multimedia_writer_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="neural_system_bd_axi_neural_config_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_neural_config_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="neural_system_bd_axi_neural_config_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
         <Step Id="init_design"/>
@@ -598,7 +623,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="neural_system_bd_axi_neural_config_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_neural_config_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="neural_system_bd_axi_neural_config_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_neural_config_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="neural_system_bd_axi_multimedia_writer_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg400-1" ConstrsSet="neural_system_bd_axi_multimedia_writer_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="neural_system_bd_axi_multimedia_writer_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/neural_system_bd_axi_multimedia_writer_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024">
           <Desc>Default settings for Implementation.</Desc>

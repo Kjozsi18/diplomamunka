@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
--- Date        : Wed Sep 23 19:08:52 2026
+-- Date        : Sun Nov  8 12:53:52 2026
 -- Host        : JOZSI-LAPTOPJA running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               c:/Neural_network_system_on_fpga/Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd/ip/neural_system_bd_multimedia_loader_top_0_0/neural_system_bd_multimedia_loader_top_0_0_stub.vhdl

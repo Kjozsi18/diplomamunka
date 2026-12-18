@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: xilinx.com:user:axi_multimedia_writer:1.0
--- IP Revision: 2
+-- IP Revision: 4
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -56,7 +56,7 @@ USE ieee.numeric_std.ALL;
 ENTITY neural_system_bd_axi_multimedia_writer_0_0 IS
   PORT (
     ps_img_wr_en : OUT STD_LOGIC;
-    ps_img_wr_addr : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
+    ps_img_wr_addr : OUT STD_LOGIC_VECTOR(18 DOWNTO 0);
     ps_img_wr_data : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
     ps_aud_wr_en : OUT STD_LOGIC;
     ps_aud_wr_addr : OUT STD_LOGIC_VECTOR(13 DOWNTO 0);
@@ -95,7 +95,7 @@ ARCHITECTURE neural_system_bd_axi_multimedia_writer_0_0_arch OF neural_system_bd
     );
     PORT (
       ps_img_wr_en : OUT STD_LOGIC;
-      ps_img_wr_addr : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
+      ps_img_wr_addr : OUT STD_LOGIC_VECTOR(18 DOWNTO 0);
       ps_img_wr_data : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
       ps_aud_wr_en : OUT STD_LOGIC;
       ps_aud_wr_addr : OUT STD_LOGIC_VECTOR(13 DOWNTO 0);

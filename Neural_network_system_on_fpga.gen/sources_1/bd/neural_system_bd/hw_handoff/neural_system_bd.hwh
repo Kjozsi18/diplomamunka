@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Mon Oct 26 19:55:10 2026" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Nov 22 12:29:24 2026" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynq" BOARD="digilentinc.com:zybo-z7-20:part0:1.2" DEVICE="7z020" NAME="neural_system_bd" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -1206,7 +1206,7 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
-    <MODULE COREREVISION="2" FULLNAME="/axi_multimedia_writer_0" HWVERSION="1.0" INSTANCE="axi_multimedia_writer_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_multimedia_writer" VLNV="xilinx.com:user:axi_multimedia_writer:1.0">
+    <MODULE COREREVISION="4" FULLNAME="/axi_multimedia_writer_0" HWVERSION="1.0" INSTANCE="axi_multimedia_writer_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_multimedia_writer" VLNV="xilinx.com:user:axi_multimedia_writer:1.0">
       <DOCUMENTS/>
       <ADDRESSBLOCKS>
         <ADDRESSBLOCK ACCESS="" INTERFACE="S00_AXI" NAME="S00_AXI_reg" RANGE="4096" USAGE="register"/>
@@ -1235,7 +1235,7 @@
             <CONNECTION INSTANCE="multimedia_loader_top_0" PORT="ps_aud_wr_en"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="9" NAME="ps_img_wr_addr" RIGHT="0" SIGIS="undef" SIGNAME="axi_multimedia_writer_0_ps_img_wr_addr">
+        <PORT DIR="O" LEFT="18" NAME="ps_img_wr_addr" RIGHT="0" SIGIS="undef" SIGNAME="axi_multimedia_writer_0_ps_img_wr_addr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="multimedia_loader_top_0" PORT="ps_img_wr_addr"/>
           </CONNECTIONS>
@@ -3812,12 +3812,12 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_bram_ctrl_0" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="axi_gpio_0" PORT="s_axi_aclk"/>
-            <CONNECTION INSTANCE="axi_multimedia_writer_0" PORT="s00_axi_aclk"/>
             <CONNECTION INSTANCE="axi_smc" PORT="aclk"/>
             <CONNECTION INSTANCE="processing_system7_0" PORT="M_AXI_GP0_ACLK"/>
             <CONNECTION INSTANCE="rst_ps7_0_50M" PORT="slowest_sync_clk"/>
-            <CONNECTION INSTANCE="multimedia_loader_top_0" PORT="clk"/>
             <CONNECTION INSTANCE="axi_neural_config_0" PORT="s_axi_aclk"/>
+            <CONNECTION INSTANCE="multimedia_loader_top_0" PORT="clk"/>
+            <CONNECTION INSTANCE="axi_multimedia_writer_0" PORT="s00_axi_aclk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="FCLK_RESET0_N" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="processing_system7_0_FCLK_RESET0_N">
@@ -4218,9 +4218,9 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_bram_ctrl_0" PORT="s_axi_aresetn"/>
             <CONNECTION INSTANCE="axi_gpio_0" PORT="s_axi_aresetn"/>
-            <CONNECTION INSTANCE="axi_multimedia_writer_0" PORT="s00_axi_aresetn"/>
             <CONNECTION INSTANCE="axi_smc" PORT="aresetn"/>
             <CONNECTION INSTANCE="axi_neural_config_0" PORT="s_axi_aresetn"/>
+            <CONNECTION INSTANCE="axi_multimedia_writer_0" PORT="s00_axi_aresetn"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="0" NAME="peripheral_reset" POLARITY="ACTIVE_HIGH" RIGHT="0" SIGIS="rst" SIGNAME="rst_ps7_0_50M_peripheral_reset">

@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1790164178">
+<GenRun Id="neural_system_bd_axi_multimedia_writer_0_0_synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1795346969">
   <File Type="PA-TCL" Name="neural_system_bd_axi_multimedia_writer_0_0.tcl"/>
+  <File Type="RDS-PROPCONSTRS" Name="neural_system_bd_axi_multimedia_writer_0_0_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="neural_system_bd_axi_multimedia_writer_0_0_reports.tcl"/>
   <File Type="RDS-RDS" Name="neural_system_bd_axi_multimedia_writer_0_0.vds"/>
   <File Type="RDS-UTIL" Name="neural_system_bd_axi_multimedia_writer_0_0_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="neural_system_bd_axi_multimedia_writer_0_0_utilization_synth.pb"/>
   <File Type="RDS-DCP" Name="neural_system_bd_axi_multimedia_writer_0_0.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="neural_system_bd_axi_multimedia_writer_0_0_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="neural_system_bd_axi_multimedia_writer_0_0_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/neural_system_bd_axi_multimedia_writer_0_0" RelGenDir="$PGENDIR/neural_system_bd_axi_multimedia_writer_0_0">
     <File Path="$PSRCDIR/sources_1/bd/neural_system_bd/ip/neural_system_bd_axi_multimedia_writer_0_0/neural_system_bd_axi_multimedia_writer_0_0.xci">
       <FileInfo>
@@ -50,7 +53,9 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>

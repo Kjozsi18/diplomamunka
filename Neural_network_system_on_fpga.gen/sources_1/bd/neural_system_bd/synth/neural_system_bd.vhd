@@ -2,7 +2,7 @@
 --Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
---Date        : Mon Oct 26 19:55:02 2026
+--Date        : Sun Nov 22 12:29:17 2026
 --Host        : JOZSI-LAPTOPJA running 64-bit major release  (build 9200)
 --Command     : generate_target neural_system_bd.bd
 --Design      : neural_system_bd
@@ -287,7 +287,7 @@ architecture STRUCTURE of neural_system_bd is
   component neural_system_bd_axi_multimedia_writer_0_0 is
   port (
     ps_img_wr_en : out STD_LOGIC;
-    ps_img_wr_addr : out STD_LOGIC_VECTOR ( 9 downto 0 );
+    ps_img_wr_addr : out STD_LOGIC_VECTOR ( 18 downto 0 );
     ps_img_wr_data : out STD_LOGIC_VECTOR ( 7 downto 0 );
     ps_aud_wr_en : out STD_LOGIC;
     ps_aud_wr_addr : out STD_LOGIC_VECTOR ( 13 downto 0 );
@@ -459,7 +459,7 @@ architecture STRUCTURE of neural_system_bd is
   signal axi_multimedia_writer_0_ps_aud_wr_addr : STD_LOGIC_VECTOR ( 13 downto 0 );
   signal axi_multimedia_writer_0_ps_aud_wr_data : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal axi_multimedia_writer_0_ps_aud_wr_en : STD_LOGIC;
-  signal axi_multimedia_writer_0_ps_img_wr_addr : STD_LOGIC_VECTOR ( 9 downto 0 );
+  signal axi_multimedia_writer_0_ps_img_wr_addr : STD_LOGIC_VECTOR ( 18 downto 0 );
   signal axi_multimedia_writer_0_ps_img_wr_data : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal axi_multimedia_writer_0_ps_img_wr_en : STD_LOGIC;
   signal axi_smc_M00_AXI_ARADDR : STD_LOGIC_VECTOR ( 12 downto 0 );
@@ -742,7 +742,7 @@ axi_multimedia_writer_0: component neural_system_bd_axi_multimedia_writer_0_0
       ps_aud_wr_addr(13 downto 0) => axi_multimedia_writer_0_ps_aud_wr_addr(13 downto 0),
       ps_aud_wr_data(15 downto 0) => axi_multimedia_writer_0_ps_aud_wr_data(15 downto 0),
       ps_aud_wr_en => axi_multimedia_writer_0_ps_aud_wr_en,
-      ps_img_wr_addr(9 downto 0) => axi_multimedia_writer_0_ps_img_wr_addr(9 downto 0),
+      ps_img_wr_addr(18 downto 0) => axi_multimedia_writer_0_ps_img_wr_addr(18 downto 0),
       ps_img_wr_data(7 downto 0) => axi_multimedia_writer_0_ps_img_wr_data(7 downto 0),
       ps_img_wr_en => axi_multimedia_writer_0_ps_img_wr_en,
       s00_axi_aclk => processing_system7_0_FCLK_CLK0,
@@ -944,8 +944,7 @@ multimedia_loader_top_0: component neural_system_bd_multimedia_loader_top_0_0
       ps_aud_wr_addr(13 downto 0) => axi_multimedia_writer_0_ps_aud_wr_addr(13 downto 0),
       ps_aud_wr_data(15 downto 0) => axi_multimedia_writer_0_ps_aud_wr_data(15 downto 0),
       ps_aud_wr_en => axi_multimedia_writer_0_ps_aud_wr_en,
-      ps_img_wr_addr(18 downto 10) => B"000000000",
-      ps_img_wr_addr(9 downto 0) => axi_multimedia_writer_0_ps_img_wr_addr(9 downto 0),
+      ps_img_wr_addr(18 downto 0) => axi_multimedia_writer_0_ps_img_wr_addr(18 downto 0),
       ps_img_wr_data(7 downto 0) => axi_multimedia_writer_0_ps_img_wr_data(7 downto 0),
       ps_img_wr_en => axi_multimedia_writer_0_ps_img_wr_en,
       rst => rst_ps7_0_50M_peripheral_reset(0),

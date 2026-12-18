@@ -4,7 +4,7 @@
     "xci_name": "neural_system_bd_axi_multimedia_writer_0_0",
     "cell_name": "axi_multimedia_writer_0",
     "component_reference": "xilinx.com:user:axi_multimedia_writer:1.0",
-    "ip_revision": "2",
+    "ip_revision": "4",
     "gen_directory": "../../../../../../Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd/ip/neural_system_bd_axi_multimedia_writer_0_0",
     "parameters": {
       "component_parameters": {
@@ -34,7 +34,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2" } ],
+        "IPREVISION": [ { "value": "4" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Neural_network_system_on_fpga.gen/sources_1/bd/neural_system_bd/ip/neural_system_bd_axi_multimedia_writer_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
@@ -46,7 +46,7 @@
     "boundary": {
       "ports": {
         "ps_img_wr_en": [ { "direction": "out" } ],
-        "ps_img_wr_addr": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
+        "ps_img_wr_addr": [ { "direction": "out", "size_left": "18", "size_right": "0" } ],
         "ps_img_wr_data": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "ps_aud_wr_en": [ { "direction": "out" } ],
         "ps_aud_wr_addr": [ { "direction": "out", "size_left": "13", "size_right": "0" } ],
